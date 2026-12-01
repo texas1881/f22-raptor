@@ -26,6 +26,13 @@ jobs:
       - run: npm run build
         env:
           GITHUB_ACTIONS: "true"
+      - name: Optimize hero video for web streaming (faststart)
+        run: |
+          if [ -f dist/assets/video/f22.mp4 ]; then
+            ffmpeg -y -i dist/assets/video/f22.mp4 -c:v libx264 -pix_fmt yuv420p -preset fast -crf 23 -an -movflags +faststart dist/assets/video/f22.opt.mp4
+            mv dist/assets/video/f22.opt.mp4 dist/assets/video/f22.mp4
+            ls -lh dist/assets/video/f22.mp4
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
